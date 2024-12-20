@@ -36,22 +36,6 @@ elseif(CMAKE_SYSTEM_NAME MATCHES "FreeBSD")
   FIND_PACKAGE(Threads)
 endif(CMAKE_SYSTEM_NAME MATCHES "Linux")
 
-if(WIN32)
-  # The Windows headers (e.g. coming from mingw or the Windows SDK) check
-  # the targeted Windows version. The availability of certain functions and
-  # structures will depend on it.
-  set(WIN32_WINNT "0x0A00" CACHE STRING "Targeted Windows version.")
-  # In order to avoid known winpthread issues, we're using the boost
-  # shared mutex implementation.
-  # https://github.com/msys2/MINGW-packages/issues/3319
-  add_definitions(
-    -D_WIN32_WINNT=${WIN32_WINNT}
-    -DBOOST_THREAD_PROVIDES_GENERIC_SHARED_MUTEX_ON_WIN
-    -DBOOST_THREAD_V2_SHARED_MUTEX
-  )
-  set(Boost_THREADAPI "win32")
-endif()
-
 if(MINGW)
   string(APPEND CMAKE_SHARED_LINKER_FLAGS " -Wl,-allow-multiple-definition")
   string(APPEND CMAKE_EXE_LINKER_FLAGS " -Wl,-allow-multiple-definition")
@@ -95,16 +79,6 @@ endif(WITH_MANPAGE)
 include_directories(
   ${PROJECT_BINARY_DIR}/src/include
   ${PROJECT_SOURCE_DIR}/src)
-
-if(WIN32)
-  include_directories(
-    ${PROJECT_SOURCE_DIR}/src/include/win32)
-  # Boost complains if winsock2.h (or windows.h) is included before asio.hpp.
-  add_compile_options("SHELL:-include winsock_wrapper.h")
-  # Boost is also defining some of the errno values, we'll have
-  # to avoid mismatches.
-  add_compile_options("SHELL:-include win32_errno.h")
-endif()
 
 if(FREEBSD)
   include_directories(SYSTEM /usr/local/include)

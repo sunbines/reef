@@ -48,3 +48,10 @@ yum install -y re2-devel
 yum install -y thrift-devel 
 yum install -y yaml-cpp-devel
 dnf install -y ninja-build
+dnf install -y daxctl-devel
+dnf install -y keyutils-libs-devel 
+yum install -y libarrow-devel 
+yum install -y libcap-devel 
+yum install -y libpmem-devel  
+yum install -y libpmemobj-devel
+yum install -y parquet-libs-devel
